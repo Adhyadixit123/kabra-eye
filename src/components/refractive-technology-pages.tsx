@@ -269,7 +269,7 @@ function RefractiveSchemas({
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: isAtos
-          ? `${site.url}/technology/schwind/schwind-atos-treatment-system.webp`
+          ? `${site.url}/technology/schwind/kabra-atos/dsc-0088.webp`
           : `${site.url}/doctor-portraits/vighnesh-kabra.jpeg`,
       },
       about: [{ "@id": procedureId }, { "@id": deviceId }],
@@ -348,7 +348,7 @@ function RefractiveSchemas({
         url: "https://www.eye-tech-solutions.com/",
       },
       image: isAtos
-        ? `${site.url}/technology/schwind/schwind-atos-product.webp`
+        ? `${site.url}/technology/schwind/kabra-atos/dsc-0083.webp`
         : `${site.url}/technology/schwind/customeyes-amaris-platform.webp`,
       sameAs: officialTechnologyUrl,
       usedFor: { "@id": procedureId },
@@ -459,16 +459,17 @@ function TechnologyHero({ variant }: { variant: "atos" | "customeyes" }) {
         <div className="atos-hero-media">
           <figure className="atos-hero-machine">
             <Image
-              src="/technology/schwind/schwind-atos-treatment-system.webp"
-              alt="Official SCHWIND ATOS femtosecond laser system used for SmartSight treatment"
-              width={800}
-              height={449}
-              priority
+              src="/technology/schwind/kabra-atos/dsc-0088.webp"
+              alt="SCHWIND ATOS laser and patient bed at Kabra Eye Hospital, Jaipur"
+              width={1600}
+              height={1068}
+              sizes="(max-width: 900px) 100vw, 45vw"
+              preload
             />
             <figcaption>
               <span>Actual equipment view</span>
               <strong>SCHWIND ATOS with SmartSight</strong>
-              <p>Official manufacturer image. Kabra Eye Hospital has Rajasthan&apos;s first SCHWIND ATOS.</p>
+              <p>Photographed at Kabra Eye Hospital, Jaipur — home to Rajasthan&apos;s first SCHWIND ATOS.</p>
             </figcaption>
           </figure>
           <figure className="atos-hero-surgeon">
@@ -502,89 +503,90 @@ function TechnologyHero({ variant }: { variant: "atos" | "customeyes" }) {
   );
 }
 
-function AtosVisualGallery() {
-  const gallery = [
-    {
-      src: "/technology/schwind/schwind-atos-product.webp",
-      width: 1500,
-      height: 843,
-      label: "SCHWIND ATOS",
-      title: "The femtosecond-laser platform behind SmartSight",
-      text: "The ATOS console, treatment arm, patient bed, and CenTrax-guided display in one official product view.",
-      className: "featured",
-    },
-    {
-      src: "/technology/schwind/smartsight-nova-centrax.webp",
-      width: 1500,
-      height: 958,
-      label: "SmartSight NOVA",
-      title: "Flap-free vision correction guided by CenTrax",
-      text: "The official SmartSight NOVA identity highlights the active centration and alignment workflow.",
-      className: "",
-    },
-    {
-      src: "/technology/schwind/customeyes-amaris-platform.webp",
-      width: 960,
-      height: 617,
-      label: "CustomEyes",
-      title: "SCHWIND AMARIS personalised treatment platform",
-      text: "CustomEyes is an AMARIS pathway, not another name for SmartSight or ATOS.",
-      className: "",
-    },
-    {
-      src: "/technology/schwind/customeyes-sirius-diagnostics.webp",
-      width: 960,
-      height: 837,
-      label: "Diagnostic mapping",
-      title: "SCHWIND SIRIUS corneal analysis",
-      text: "Detailed corneal maps help the surgeon understand shape, thickness, and treatment suitability.",
-      className: "",
-    },
-    {
-      src: "/technology/schwind/customeyes-ms39-diagnostics.webp",
-      width: 960,
-      height: 837,
-      label: "Diagnostic mapping",
-      title: "SCHWIND MS-39 tomography and epithelial mapping",
-      text: "High-resolution measurements support the discussion of personalised AMARIS treatment pathways.",
-      className: "",
-    },
-  ];
+const atosPhotos = [
+  { id: "0083", title: "The SCHWIND ATOS treatment system", text: "The laser console, microscope, monitor, and patient bed inside Kabra Eye Hospital.", width: 1600, height: 1068 },
+  { id: "0088", title: "Patient bed and laser arm", text: "A full view of the hospital’s ATOS treatment setup.", width: 1600, height: 1068 },
+  { id: "0084", title: "A closer look at the microscope", text: "The microscope and front panel of our SCHWIND ATOS system.", width: 1600, height: 1068 },
+  { id: "0093", title: "The ATOS console from the side", text: "A side view of the machine in our laser suite.", width: 1600, height: 1068 },
+  { id: "0086", title: "The operator workstation", text: "The monitor, keyboard, and controls alongside the laser console.", width: 1600, height: 1068 },
+  { id: "0075", title: "Inside the ATOS laser suite", width: 1600, height: 1068 },
+  { id: "0078", title: "Laser arm and patient bed", width: 1068, height: 1600 },
+  { id: "0094", title: "Patient bed from the opposite side", width: 1600, height: 1068 },
+  { id: "0081", title: "Our SCHWIND ATOS installation", width: 1600, height: 1068 },
+  { id: "0082", title: "Console and microscope overview", width: 1600, height: 1068 },
+  { id: "0085", title: "Monitor and keyboard detail", width: 1068, height: 1600 },
+  { id: "0080", title: "SCHWIND ATOS laser arm detail", width: 1600, height: 1068 },
+  { id: "0090", title: "Laser unit and headrest", width: 1600, height: 1068 },
+  { id: "0089", title: "Treatment setup in the laser suite", width: 1068, height: 1600 },
+  { id: "0087", title: "A wider view of the patient bed", width: 1600, height: 1068 },
+];
 
+function AtosVisualGallery() {
   return (
     <section className="atos-equipment-gallery" aria-labelledby="atos-equipment-title">
       <div className="section-heading">
-        <span>Real Technology, Clearly Identified</span>
-        <h2 id="atos-equipment-title">See the systems behind SmartSight and CustomEyes.</h2>
-        <p>
-          These are official SCHWIND manufacturer images of the treatment and diagnostic platforms.
-          They show the real equipment families; they are not photographs taken inside Kabra Eye Hospital.
-        </p>
+        <span>Inside Kabra Eye Hospital</span>
+        <h2 id="atos-equipment-title">See our SCHWIND ATOS up close.</h2>
+        <p>Explore photographs and a video of the actual ATOS machine in our laser suite in Jaipur.</p>
       </div>
-      <div className="atos-equipment-grid">
-        {gallery.map((item) => (
-          <figure className={item.className} key={item.src}>
+      <div className="atos-video-tour">
+        <video
+          controls
+          playsInline
+          preload="none"
+          poster="/technology/schwind/kabra-atos/video-poster.webp"
+          width={720}
+          height={1280}
+          aria-label="SCHWIND ATOS video from Kabra Eye Hospital"
+        >
+          <source src="/technology/schwind/kabra-atos/atos-machine-tour.mp4" type="video/mp4" />
+          Your browser does not support embedded video. <a href="/technology/schwind/kabra-atos/atos-machine-tour.mp4">Watch the ATOS machine video.</a>
+        </video>
+        <div>
+          <span className="eyebrow">A closer look</span>
+          <h3>SCHWIND ATOS at Kabra Eye Hospital.</h3>
+          <p>Watch our hospital video introducing the SCHWIND ATOS. Explore the photographs below for a closer look at the machine and treatment setup.</p>
+          <a className="secondary-button" href="#atos-photo-gallery">Explore the photographs <ArrowRight size={18} aria-hidden /></a>
+        </div>
+      </div>
+      <div className="atos-equipment-grid" id="atos-photo-gallery">
+        {atosPhotos.slice(0, 5).map((item, index) => (
+          <figure className={index === 0 ? "featured" : ""} key={item.id}>
             <div className="atos-equipment-image">
               <Image
-                src={item.src}
-                alt={`${item.title}, official SCHWIND manufacturer image`}
+                src={`/technology/schwind/kabra-atos/dsc-${item.id}.webp`}
+                alt={`${item.title} at Kabra Eye Hospital, Jaipur`}
                 width={item.width}
                 height={item.height}
-                sizes={item.className === "featured" ? "(max-width: 900px) 100vw, 60vw" : "(max-width: 900px) 100vw, 30vw"}
+                sizes="(max-width: 640px) 100vw, 50vw"
               />
             </div>
             <figcaption>
-              <span>{item.label}</span>
+              <span>SCHWIND ATOS · Kabra Eye Hospital</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </figcaption>
           </figure>
         ))}
       </div>
-      <p className="atos-equipment-credit">
-        Product imagery courtesy of SCHWIND eye-tech-solutions. Technology availability and the final
-        treatment route are confirmed during consultation.
-      </p>
+      <details className="atos-more-photos">
+        <summary>View 10 more photographs</summary>
+        <div className="atos-photo-grid">
+          {atosPhotos.slice(5).map((item) => (
+            <figure key={item.id}>
+              <Image
+                src={`/technology/schwind/kabra-atos/dsc-${item.id}.webp`}
+                alt={`${item.title} at Kabra Eye Hospital, Jaipur`}
+                width={item.width}
+                height={item.height}
+                sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+              />
+              <figcaption>{item.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </details>
+      <p className="atos-equipment-credit">Photographs and video from Kabra Eye Hospital, Jaipur. Treatment suitability is confirmed during consultation.</p>
     </section>
   );
 }
@@ -628,17 +630,16 @@ function AtosTechnologyHighlights() {
 
       <figure className="atos-technology-visual">
         <Image
-          src="/blog-images/schwind-atos-smartsight-centration-illustration.png"
-          alt="Medical illustration of SmartSight flap-free lenticule extraction and CenTrax-style visual-axis centration"
-          width={1672}
-          height={941}
+          src="/technology/schwind/kabra-atos/dsc-0084.webp"
+          alt="Microscope and front panel of the SCHWIND ATOS at Kabra Eye Hospital"
+          width={1600}
+          height={1068}
           sizes="(max-width: 900px) 100vw, 88vw"
         />
         <figcaption>
-          <span>Illustrated procedure concept</span>
+          <span>Our SCHWIND ATOS</span>
           <p>
-            Centration, lenticule creation, and removal through a small opening. This is an
-            educational illustration, not a photograph of the ATOS device.
+            A close-up of the microscope and laser console photographed inside Kabra Eye Hospital, Jaipur.
           </p>
         </figcaption>
       </figure>

@@ -8442,6 +8442,95 @@ main {
   object-fit: contain;
 }
 
+.atos-video-tour {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 80px);
+  align-items: center;
+  margin-top: 40px;
+}
+
+.atos-video-tour video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  background: #031e25;
+}
+
+.atos-video-tour h3 {
+  margin-top: 16px;
+  font-size: clamp(28px, 3.5vw, 46px);
+  line-height: 1.12;
+}
+
+.atos-video-tour p {
+  max-width: 540px;
+  margin: 20px 0 28px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+}
+
+.atos-video-tour .eyebrow,
+.atos-video-tour .secondary-button {
+  color: #9ee7d8;
+}
+
+.atos-more-photos {
+  margin-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.atos-more-photos summary {
+  padding: 24px 0;
+  color: #9ee7d8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.atos-more-photos summary:focus-visible {
+  outline: 2px solid #9ee7d8;
+  outline-offset: 4px;
+}
+
+.atos-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.atos-photo-grid figure {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+}
+
+.atos-photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #082f35;
+}
+
+.atos-photo-grid figcaption {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .atos-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .atos-video-tour,
+  .atos-photo-grid { grid-template-columns: 1fr; }
+  .atos-video-tour video { max-width: 380px; justify-self: center; }
+}
+
 .atos-equipment-grid figure:hover .atos-equipment-image img {
   transform: scale(1.025);
 }

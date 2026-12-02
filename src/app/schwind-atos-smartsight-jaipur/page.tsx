@@ -58,10 +58,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/technology/schwind/schwind-atos-treatment-system.webp",
-        width: 800,
-        height: 449,
-        alt: "Official SCHWIND ATOS femtosecond laser system for SmartSight",
+        url: "/technology/schwind/kabra-atos/dsc-0088.webp",
+        width: 1600,
+        height: 1068,
+        alt: "SCHWIND ATOS laser and patient bed at Kabra Eye Hospital, Jaipur",
       },
       {
         url: "/doctor-portraits/vighnesh-kabra.jpeg",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/technology/schwind/schwind-atos-treatment-system.webp"],
+    images: ["/technology/schwind/kabra-atos/dsc-0088.webp"],
   },
   other: {
     "geo.region": "IN-RJ",
