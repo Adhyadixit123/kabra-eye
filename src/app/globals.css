@@ -3488,6 +3488,51 @@ main {
 .aeo-blog-article section {
   display: grid;
   gap: 14px;
+  min-width: 0;
+}
+
+.aeo-blog-article .comparison-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.aeo-blog-article table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.55;
+}
+
+.aeo-blog-article caption {
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.aeo-blog-article th,
+.aeo-blog-article td {
+  padding: 16px;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.aeo-blog-article thead {
+  background: #edf6f3;
+}
+
+.aeo-blog-article .article-section-sources {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.article-section-sources a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .aeo-blog-article footer {

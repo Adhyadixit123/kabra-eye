@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { aeoArticles } from "@/data/aeo";
 import { governmentJobGuides, governmentJobsHub, governmentJobsImage, governmentJobsUpdated } from "@/data/government-jobs";
 import { keratoconusPage } from "@/data/keratoconus";
@@ -123,6 +124,7 @@ function lastModifiedForPath(path: string, dbPosts: SitemapDbPost[]) {
   const article = aeoArticles.find((item) => `/blog/${item.slug}/` === path);
   const articleDate = article?.updatedOn ?? article?.publishedOn;
   if (articleDate) return new Date(articleDate);
+  if (path === "/nova-press-coverage/") return new Date("2026-12-24");
   if (
     path === "/" ||
     path === "/schwind-atos-smartsight-jaipur/" ||
@@ -146,8 +148,10 @@ async function getDbBlogPostsForSitemap() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.LOCAL_DEFER_DATABASE === "1" && !process.env.VERCEL) await connection();
   const dbPosts = await getDbBlogPostsForSitemap();
   const paths = [
+    "/nova-press-coverage/",
     governmentJobsHub,
     ...governmentJobGuides.map((guide) => guide.path),
     ...sitemapPaths,

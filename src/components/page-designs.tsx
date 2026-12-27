@@ -335,9 +335,9 @@ export function LasikTransPrkPage() {
           <span className="eyebrow">Beliefs, Myths & Real Answers</span>
           <h2>What people believe about Trans PRK cost, EMI, pain, and results.</h2>
           <p>
-            These answers are written for real patient searches like Trans PRK cost in Jaipur,
-            no-touch laser eye surgery EMI, chashma hatane ki surgery price, and whether Trans PRK
-            is painful or permanent.
+            Explore questions about Trans PRK costs, recovery and results. If you’re also
+            considering SmartSight NOVA, read{" "}
+            <Link href="/nova-press-coverage/"><u>Dr. Vighnesh Kabra’s discussion of NOVA in the press</u></Link>.
           </p>
         </div>
         <div className="aeo-faq-grid">
@@ -796,6 +796,29 @@ export function AeoBlogArticlePage({ article }: { article: AeoArticle }) {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {section.table ? (
+              <div className="comparison-table-wrap">
+                <table>
+                  <caption>{section.heading}</caption>
+                  <thead><tr>{section.table.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr></thead>
+                  <tbody>{section.table.rows.map((row) => (
+                    <tr key={row[0]}>{row.map((cell, index) => index === 0
+                      ? <th scope="row" key={index}>{cell}</th>
+                      : <td key={index}>{cell}</td>)}</tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            ) : null}
+            {section.sources?.length ? (
+              <p className="article-section-sources">
+                Sources: {section.sources.map((source, index) => (
+                  <span key={source.href}>
+                    {index > 0 ? "; " : ""}
+                    <a href={source.href} target="_blank" rel="noreferrer">{source.label}</a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
           </section>
         ))}
         <section className="article-faq-block">
@@ -812,7 +835,7 @@ export function AeoBlogArticlePage({ article }: { article: AeoArticle }) {
             <span className="eyebrow">Primary Sources</span>
             <h2 id={`sources-${article.slug}`}>Read the evidence behind this explainer</h2>
             <p>
-              These links lead to the recruiting authority, regulator, peer-reviewed journal, or research institution
+              These links lead to the manufacturer, recruiting authority, regulator, peer-reviewed journal, or research institution
               used for this article. Kabra Eye Hospital has summarized the findings and limits in
               patient-friendly language.
             </p>
