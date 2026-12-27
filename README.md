@@ -16,6 +16,13 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Local builds without database access
+
+Use `npm run build:local` to check the static pages when this machine cannot reach PostgreSQL.
+The FAQ and blog indexes render on first request and the sitemap renders at request time.
+Those reads, FAQ search and database-backed articles still need a working database for full results.
+Use `npm run build` for the full check. Vercel ignores the local deferral flag.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

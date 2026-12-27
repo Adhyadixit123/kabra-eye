@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:local": "LOCAL_DEFER_DATABASE=1 next build",
     "start": "next start",
     "lint": "eslint",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",

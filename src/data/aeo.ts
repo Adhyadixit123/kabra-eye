@@ -1,6 +1,7 @@
 import { empanelments, services, site } from "@/data/site";
 import { governmentJobArticles, recruitmentSources } from "@/data/government-jobs";
 import cataractRefractiveAuthorityClusterData from "@/data/cataract-refractive-authority-cluster.json";
+import { klexArticles } from "@/data/klex-articles";
 
 export const transPrkHeroParagraph =
   "Jaipur's only Schwind Amaris center for true single-step Trans PRK. A flapless, bladeless laser vision correction for suitable patients seeking glasses removal.";
@@ -225,7 +226,12 @@ export type AeoArticle = {
   image: string;
   keywords: string[];
   faqs: { question: string; answer: string }[];
-  sections: { heading: string; paragraphs: string[] }[];
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    sources?: { label: string; href: string }[];
+    table?: { headers: string[]; rows: string[][] };
+  }[];
   cta: string;
   eyebrow?: string;
   publishedOn?: string;
@@ -3817,6 +3823,7 @@ const panIndiaTransPrkCluster: AeoArticle[] = [
 ];
 
 export const aeoArticles: AeoArticle[] = [
+  ...klexArticles,
   ...governmentJobArticles,
   ...cataractRefractiveAuthorityCluster,
   ...panIndiaTransPrkCluster,

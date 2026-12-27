@@ -1015,6 +1015,10 @@ export function SchwindAtosSmartSightPage() {
       <TechnologyFaq title="Questions about SCHWIND ATOS and SmartSight in Jaipur." faqs={atosFaqs} />
       <EvidenceSources />
       <nav className="refractive-tech-links" aria-label="Related refractive technology pages">
+        <Link href="/blog/what-is-klex-smile-smartsight-silk-clear-jaipur/">KLEx: understand all the main platforms <ArrowRight size={17} aria-hidden /></Link>
+        <Link href="/blog/smartsight-nova-centrax-schwind-atos-advantages/">SmartSight NOVA: documented advantages <ArrowRight size={17} aria-hidden /></Link>
+        <Link href="/nova-press-coverage/">SmartSight NOVA in the press <ArrowRight size={17} aria-hidden /></Link>
+        <Link href="/blog/klex-laser-eye-surgery-marketing-claims-facts/">Laser surgery marketing claims explained <ArrowRight size={17} aria-hidden /></Link>
         <Link href="/customeyes-schwind-amaris-jaipur/">CustomEyes with SCHWIND AMARIS <ArrowRight size={17} aria-hidden /></Link>
         <Link href="/blog/schwind-atos-smartsight-vs-smile-pro-jaipur/">Detailed SmartSight vs SMILE Pro guide <ArrowRight size={17} aria-hidden /></Link>
         <Link href="/service/trans-prk-glasses-spectacle-removal-surgery/">SCHWIND AMARIS TransPRK <ArrowRight size={17} aria-hidden /></Link>

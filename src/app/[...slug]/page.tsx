@@ -450,7 +450,8 @@ export default async function DynamicPage({ params }: PageProps) {
   }
 
   const { getBlogPostBySlug, getBlogFaqs } = await import("@/lib/db");
-  const blogPost = await getBlogPostBySlug(path.replace("/blog/", "").replace("/", ""));
+  const blogSlug = /^\/blog\/([^/]+)\/$/.exec(path)?.[1];
+  const blogPost = blogSlug ? await getBlogPostBySlug(blogSlug) : null;
 
   if (blogPost) {
     const faqs = await getBlogFaqs(blogPost.id);
@@ -545,9 +546,9 @@ export function generateStaticParams() {
     "education-training",
     "paramedical-courses",
     "dnb-affiliated-post-graduation-courses",
-    "faq",
+    // Local builds can generate these two indexes on first request when DNS is restricted.
+    ...(process.env.LOCAL_DEFER_DATABASE === "1" && !process.env.VERCEL ? [] : ["faq", "blog"]),
     "eye-disease",
-    "blog",
     ...aeoArticles.map((article) => `blog/${article.slug}`),
     "prices",
     "privacy-policy",
